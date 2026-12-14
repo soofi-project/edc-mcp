@@ -28,53 +28,37 @@ The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) is an open 
 
 ## Installation
 
-### Prerequisites
-
-- Python 3.11 or higher
-- Access to an EDC connector instance
-
-### From Source
+Both setup options require access to an EDC connector. Clone the repository first.
 
 ```bash
-# Clone the repository
 git clone https://github.com/soofi-project/edc-mcp.git
 cd edc-mcp
+```
 
-# Create a virtual environment
+### Using Python
+
+Create a virtual environment with Python 3.11 or later and install the package.
+
+```bash
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-
-# Install the package
 pip install -e .
 ```
 
 ### Using Docker
 
-```bash
-# Pull the published multi-architecture image
-docker pull ghcr.io/soofi-project/edc-mcp:latest
-
-# Run the container
-docker run --rm -p 8081:8081 \
-  -e EDC_MANAGEMENT_URL=http://host.docker.internal:5173/api/management \
-  -e EDC_CATALOG_URL=http://host.docker.internal:5173/api/catalog \
-  ghcr.io/soofi-project/edc-mcp:latest
-```
-
-Replace `host.docker.internal` with the hostname or service name that is reachable from the container.
-
-For local image development:
+Build the image locally from the repository root, then start the server.
 
 ```bash
-# Build the image
 docker build -t edc-mcp .
 
-# Run the container
 docker run --rm -p 8081:8081 \
   -e EDC_MANAGEMENT_URL=http://host.docker.internal:5173/api/management \
   -e EDC_CATALOG_URL=http://host.docker.internal:5173/api/catalog \
   edc-mcp
 ```
+
+The example uses `host.docker.internal` to reach an EDC connector on the Docker host. Adjust both URLs to match the endpoints your container can reach.
 
 ## Configuration
 
@@ -95,7 +79,7 @@ export EDC_CATALOG_URL=http://localhost:5173/api/catalog
 
 ## Usage
 
-### Starting the Server
+### Starting the Server with Python
 
 ```bash
 # Run directly
